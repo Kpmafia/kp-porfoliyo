@@ -1,427 +1,398 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kanhaxi — High-Performance Web Dev &amp; Telegram Bots</title>
-  <meta name="description" content="Portfolio of Kanha (kanhaxi) — Developer building fast responsive websites and 24/7 reliable Telegram bots." />
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kanhax — Telegram Bots & Websites</title>
+<meta name="description" content="Kanhax builds Telegram bots and websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Courier+Prime:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3EAD3;--surface:#FBF6E8;--ink:#17120E;--muted:#5A5140;--line:#D9CBAA;
+  --accent:#B3261E;--accent-ink:#FFFFFF;--hot:#B3261E;
+  --display:'Abril Fatface','Playfair Display',Georgia,'Times New Roman',serif;
+  --body:'Libre Baskerville',Baskerville,Georgia,'Times New Roman',serif;
+  --mono:'Courier Prime','Courier New',Courier,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A0A0A;--surface:#161616;--ink:#FFFFFF;--muted:#A3A3A3;--line:#2B2B2B;
+    --accent:#FF2A24;--accent-ink:#FFFFFF;--hot:#FF2A24;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A0A0A;--surface:#161616;--ink:#FFFFFF;--muted:#A3A3A3;--line:#2B2B2B;
+  --accent:#FF2A24;--accent-ink:#FFFFFF;--hot:#FF2A24;color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--hot)}
+nav ul{display:flex;gap:22px;list-style:none;padding:0;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.toggle{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:500 14px var(--body);cursor:pointer}
+@media(max-width:640px){nav li.hide{display:none}nav ul{gap:14px}}
+
+/* hero */
+.hero{padding:72px 0 56px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:6px 14px;border-radius:999px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.word{font-family:var(--display);font-weight:800;font-size:clamp(76px,22vw,260px);line-height:.85;letter-spacing:-.05em;margin:28px 0 8px;margin-left:-.04em}
+.word span{color:var(--accent)}
+.hero p.lead{font-size:clamp(19px,2.6vw,26px);max-width:34ch;line-height:1.4;font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:12px;border:1.5px solid var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.stats div{padding:20px 0;border-right:1px solid var(--line);padding-left:20px}
+.stats div:first-child{padding-left:0}
+.stats div:last-child{border-right:0}
+.stats strong{display:block;font-family:var(--display);font-size:clamp(28px,5vw,46px);line-height:1.1}
+.stats span{color:var(--muted);font-size:14px}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.025em;max-width:18ch}
+.sub{color:var(--muted);max-width:52ch;margin-top:12px}
+
+/* work */
+.work{display:grid;gap:20px;margin-top:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:10px}
+.card .url{font-size:14px;color:var(--muted)}
+.card h3{font-family:var(--display);font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tags span{font-size:13px;border:1px solid var(--line);padding:3px 11px;border-radius:999px;color:var(--muted)}
+.card a.go{font-weight:600;color:var(--accent);text-decoration:none;margin-top:6px;justify-self:start}
+.card.add{border-style:dashed;background:transparent;text-align:center;color:var(--muted);place-items:center;padding:40px 24px}
+@media(min-width:760px){.work{grid-template-columns:repeat(2,1fr)}.card.big{grid-column:span 2}}
+
+/* services */
+.svc{display:grid;gap:0;margin-top:36px}
+.svc div{display:grid;gap:4px;padding:24px 0;border-top:1px solid var(--line)}
+.svc h3{font-family:var(--display);font-size:24px;letter-spacing:-.015em}
+.svc p{color:var(--muted);max-width:56ch}
+@media(min-width:760px){.svc div{grid-template-columns:1fr 2fr;gap:40px;align-items:baseline}}
+
+/* about */
+.about{display:grid;gap:36px;margin-top:8px}
+.about p+p{margin-top:16px}
+.about p{max-width:60ch}
+.skills{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.skills span{background:var(--surface);border:1px solid var(--line);padding:6px 14px;border-radius:10px;font-size:15px}
+@media(min-width:860px){.about{grid-template-columns:1.4fr 1fr;gap:64px}}
+
+/* process */
+ol.steps{list-style:none;padding:0;display:grid;gap:16px;margin-top:36px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+ol.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:34px;color:var(--hot);display:block;line-height:1}
+ol.steps b{font-family:var(--display);font-size:20px;display:block;margin:8px 0 4px}
+ol.steps span{color:var(--muted);font-size:15px}
+@media(min-width:860px){ol.steps{grid-template-columns:repeat(4,1fr)}}
+
+/* contact */
+.contact{display:grid;gap:36px;margin-top:8px}
+form{display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.mail{font-family:var(--display);font-size:clamp(20px,3.2vw,30px);font-weight:700;word-break:break-all;text-decoration:none;border-bottom:2px solid var(--accent)}
+.note{font-size:14px;color:var(--muted)}
+@media(min-width:860px){.contact{grid-template-columns:1fr 1fr;gap:64px}}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* project click animation */
+.card{transition:transform .18s,box-shadow .18s}
+.card.has-link{cursor:pointer}
+.card.has-link:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.card .shot img{transition:transform .6s}
+.card.has-link:hover .shot img{transform:scale(1.07)}
+.card.press{animation:press .42s}
+@keyframes press{40%{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}100%{transform:none}}
+.lo{position:fixed;inset:0;z-index:60;background:#050505;color:#FFFFFF;display:grid;place-items:center;pointer-events:none;clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
+.lo.on{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+.lo-t{font-family:var(--display);font-size:clamp(28px,7vw,68px);text-align:center;border:4px solid #E10600;padding:14px 26px;margin:24px;transform:rotate(-3deg)}
+@media(prefers-reduced-motion:reduce){.card,.card .shot img,.lo{transition:none}.card.press{animation:none}}
+.kind{justify-self:start;background:var(--accent);color:#FFFFFF;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;padding:3px 10px}
+
+/* floating telegram */
+.tg-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:62px;height:62px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center;text-decoration:none;transition:transform .18s}
+.tg-fab:hover{transform:translate(-2px,-2px) scale(1.06)}
+.tg-fab svg{width:100%;height:100%;display:block;fill:var(--accent);border-radius:50%}
+.tg-fab::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--accent);animation:ring 2s ease-out infinite}
+.tg-fab .live{position:absolute;top:0;right:0;width:15px;height:15px;border-radius:50%;background:var(--ink);border:2px solid var(--bg)}
+.tg-fab .tip{position:absolute;right:74px;white-space:nowrap;background:var(--ink);color:var(--bg);font:700 13px var(--mono);padding:6px 12px;opacity:0;pointer-events:none;transform:translateX(8px);transition:.18s}
+.tg-fab:hover .tip,.tg-fab:focus-visible .tip{opacity:1;transform:none}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.55);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tg-fab::before{animation:none;opacity:0}.tg-fab{transition:none}}
+
+/* project images */
+.shot{aspect-ratio:16/9;border:2px solid var(--ink);background:repeating-linear-gradient(45deg,transparent 0 10px,color-mix(in srgb,var(--ink) 7%,transparent) 10px 20px);display:grid;place-items:center;font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);overflow:hidden;margin-bottom:6px}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.2) contrast(1.05)}
+.card.big .shot{aspect-ratio:21/9}
+.card a.go.btn{color:var(--accent-ink);padding:11px 22px;margin-top:10px;font-size:14px}
+
+/* live tape */
+.tape{overflow:hidden;white-space:nowrap;background:var(--accent);color:#FFFFFF;border-top:3px double var(--ink)}
+.tape-track{display:inline-flex;width:max-content;animation:run 32s linear infinite}
+.tape:hover .tape-track{animation-play-state:paused}
+.tape-group{display:inline-flex}
+.tape-group span{font:700 15px var(--mono);text-transform:uppercase;letter-spacing:.12em;padding:13px 26px}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tape-track{animation:none}.tape{overflow-x:auto}}
+
+/* vintage */
+body{font-size:16px;line-height:1.7}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.55;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .45 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.logo,.word,h2,.card h3,.svc h3,.stats strong,ol.steps b,ol.steps li::before,.mail{font-weight:400;letter-spacing:0}
+.word{letter-spacing:-.01em;text-shadow:6px 6px 0 color-mix(in srgb,var(--accent) 22%,transparent)}
+header{border-bottom:3px double var(--ink)}
+section{border-top:3px double var(--ink)}
+.status,.card,ol.steps li,input,select,textarea,.skills span,.tags span,.toggle,.btn{border-radius:0}
+.status{border:2px solid var(--accent);color:var(--accent);background:transparent;font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.12em;transform:rotate(-2deg)}
+.card,ol.steps li{border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn{border:2px solid var(--ink);font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.btn.main{box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{transform:translate(-2px,-2px)}
+.url,.tags span,.stats span,.note,label,.toggle,nav a,footer{font-family:var(--mono)}
+.card a.go{font-family:var(--mono);text-transform:uppercase;font-size:14px;letter-spacing:.06em}
+.stats{border-top:3px double var(--ink)}
+.stats div{border-right:1px solid var(--ink)}
+.svc div{border-top:1px solid var(--ink)}
+input,select,textarea{border:2px solid var(--ink)}
+footer{border-top:3px double var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
 <body>
-
-<!-- Dynamic Cursor Light Glow -->
-<div id="cursor-glow"></div>
-
-<!-- Background Canvas, Aurora & CRT FX -->
-<div class="aurora-bg">
-  <div class="aurora-orb aurora-orb-1"></div>
-  <div class="aurora-orb aurora-orb-2"></div>
-  <div class="aurora-orb aurora-orb-3"></div>
-</div>
-<canvas id="bgcanvas"></canvas>
-<div class="signal-grid"></div>
-<div class="sweep"></div>
-<div class="scanlines"></div>
-<div class="grain"></div>
-
-<!-- Navbar -->
-<nav>
-  <div class="brand">
-    <span class="dots"><span></span><span></span><span></span></span>
-    <span class="path">~/</span><span class="name">kanhaxi</span><span class="blink">_</span>
-  </div>
-  
-  <div class="nav-center">
-    <a href="#about"><span class="num">01.</span>about</a>
-    <a href="#services"><span class="num">02.</span>services</a>
-    <a href="#simulator"><span class="num">03.</span>bot-sim</a>
-    <a href="#work"><span class="num">04.</span>work</a>
-    <a href="#estimator"><span class="num">05.</span>estimator</a>
-  </div>
-
-  <div class="nav-actions">
-    <button class="ctrl-btn" id="sound-toggle" title="Toggle audio feedback">🔇 Sound: OFF</button>
-    <button class="ctrl-btn active" id="crt-toggle" title="Toggle CRT scanlines">📺 CRT</button>
-    <button class="ctrl-btn" id="matrix-toggle" title="Toggle Matrix Rain canvas mode">🟢 Matrix</button>
-    <a class="navcta" href="#contact">Say Hello ⚡</a>
-  </div>
-</nav>
-
-<!-- Hero Section -->
-<section class="hero" id="top">
-  <div>
-    <div class="status-badge">
-      <span class="pulse-dot"></span> Available for new Web &amp; Telegram Bot projects
-    </div>
-    
-    <h1>
-      I build <span class="hl-amber">websites</span> that convert &amp; <span class="hl-mint">telegram bots</span> that run 24/7<span class="cursor"></span>
-    </h1>
-    
-    <p class="subhead">
-      I'm Kanha (<b>kanhaxi</b>) — a developer who ships ultra-fast, modern websites and bulletproof Telegram bot automations from concept to live deployment.
-    </p>
-
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="#contact">Start a Project →</a>
-      <a class="btn btn-secondary" href="#simulator">Try Live Bot Simulator 🤖</a>
-      <a class="btn btn-ghost" href="#work">Explore Work</a>
-    </div>
-
-    <div class="metrics-bar">
-      <div class="metric">
-        <b>99.98%</b>
-        <span>Bot Server Uptime</span>
-      </div>
-      <div class="metric">
-        <b>&lt; 200ms</b>
-        <span>Bot Response Latency</span>
-      </div>
-      <div class="metric">
-        <b>100%</b>
-        <span>Deployed &amp; Live Guarantee</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Terminal / Code Inspector Panel -->
-  <div class="terminal-card">
-    <div class="terminal-bar">
-      <div class="terminal-tabs">
-        <button class="tab active" id="tab-about">about.js</button>
-        <button class="tab" id="tab-bot">bot.py</button>
-        <button class="tab" id="tab-cli">terminal.sh</button>
-      </div>
-      <div class="terminal-actions">
-        <span class="term-chip" onclick="showToast('⚡ All systems operational')">Status: LIVE</span>
-      </div>
-    </div>
-    <div class="terminal-body" id="term-body"></div>
-  </div>
-</section>
-
-<!-- About Section -->
-<section id="about">
-  <div class="reveal">
-    <div class="kicker">who am i</div>
-    <h2>Developer. Bot Architect. Deployment Expert.</h2>
-    <p class="lead">I build clean code solutions that actually work online — not just on localhost.</p>
-  </div>
-
-  <div class="bot-sim-container reveal" style="margin-top: 20px;">
-    <div>
-      <h3 style="font-family:var(--font-mono); font-size:22px; margin-bottom:12px;">Driven by clean architecture &amp; speed</h3>
-      <p style="color:var(--muted); margin-bottom:16px;">Whether you need a high-converting website for your brand or a full-fledged Telegram bot with database integration and admin dashboards, I deliver end-to-end solutions.</p>
-      
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px;">
-        <div style="background:var(--bg-soft); padding:16px; border-radius:10px; border:1px solid var(--border);">
-          <b style="color:var(--amber); font-family:var(--font-mono); display:block; margin-bottom:4px;">🌐 Web Development</b>
-          <span style="font-size:13px; color:var(--muted);">Responsive layouts, modern animations, ultra-fast load times.</span>
-        </div>
-        <div style="background:var(--bg-soft); padding:16px; border-radius:10px; border:1px solid var(--border);">
-          <b style="color:var(--mint); font-family:var(--font-mono); display:block; margin-bottom:4px;">🤖 Telegram Bots</b>
-          <span style="font-size:13px; color:var(--muted);">Automated replies, shop bots, channel management, Webhooks.</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Cyber SVG Illustration -->
-    <div style="display:flex; justify-content:center;">
-      <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
-        <defs>
-          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffb020"/>
-            <stop offset="100%" stop-color="#22d3c7"/>
-          </linearGradient>
-        </defs>
-        <rect x="20" y="20" width="360" height="220" rx="16" fill="#0e1420" stroke="#222e42" stroke-width="2"/>
-        <circle cx="50" cy="45" r="5" fill="#ff5f56"/>
-        <circle cx="65" cy="45" r="5" fill="#ffbd2e"/>
-        <circle cx="80" cy="45" r="5" fill="#27c93f"/>
-        
-        <rect x="40" y="80" width="180" height="12" rx="4" fill="url(#grad1)"/>
-        <rect x="40" y="105" width="280" height="8" rx="4" fill="#222e42"/>
-        <rect x="40" y="125" width="220" height="8" rx="4" fill="#222e42"/>
-        <rect x="40" y="145" width="240" height="8" rx="4" fill="#222e42"/>
-        
-        <rect x="250" y="75" width="110" height="130" rx="10" fill="#131b29" stroke="#ffb020" stroke-width="1"/>
-        <circle cx="305" cy="115" r="20" fill="#22d3c7" opacity="0.2"/>
-        <text x="305" y="121" font-family="IBM Plex Mono" font-size="18" fill="#22d3c7" text-anchor="middle">⚡</text>
-        <text x="305" y="160" font-family="IBM Plex Mono" font-size="11" fill="#8c9cb8" text-anchor="middle">BOT ACTIVE</text>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<!-- Services Section -->
-<section id="services">
-  <div class="reveal">
-    <div class="kicker">what I build</div>
-    <h2>Two Specialized Domains</h2>
-    <p class="lead">High-speed websites &amp; reliable 24/7 Telegram bots — standalone or seamlessly integrated together.</p>
-  </div>
-
-  <div class="service-grid reveal">
-    <div class="service-card">
-      <div class="service-header">
-        <div class="service-icon">🌐</div>
-        <h3>Web Development</h3>
-      </div>
-      <p>Clean, ultra-fast websites designed to captivate visitors and deliver results on all devices.</p>
-      <ul class="service-list">
-        <li>Personal Portfolios &amp; Business Landing Pages</li>
-        <li>Custom Interactive Animations &amp; Dynamic UI</li>
-        <li>Mobile-First Responsive Architecture</li>
-        <li>Hosting Setup, Domain Binding &amp; SSL Deployment</li>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">kanha<b>x</b></a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="hide"><a href="#work">Work</a></li>
+        <li class="hide"><a href="#services">Services</a></li>
+        <li class="hide"><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="toggle" id="theme" type="button" aria-label="Switch theme">Theme</button></li>
       </ul>
-    </div>
-
-    <div class="service-card bot">
-      <div class="service-header">
-        <div class="service-icon">🤖</div>
-        <h3>Telegram Bot Development</h3>
-      </div>
-      <p>Automated Telegram bots that handle users, orders, group moderation, and webhooks continuously.</p>
-      <ul class="service-list">
-        <li>Auto-Reply &amp; Customer Support Assistants</li>
-        <li>Group &amp; Channel Automated Moderation</li>
-        <li>Database Integration (MongoDB / SQLite)</li>
-        <li>Deployed on 24/7 Cloud Servers (VPS / Heroku / Render)</li>
-      </ul>
-    </div>
+    </nav>
   </div>
+</header>
 
-  <!-- Tech Stack Marquee -->
-  <div class="stack-marquee reveal">
-    <div class="stack-track">
-      <div class="stackpill">⚡ HTML5 &amp; CSS3</div>
-      <div class="stackpill">⚡ JavaScript (ES6+)</div>
-      <div class="stackpill">⚡ Python (python-telegram-bot / Telethon)</div>
-      <div class="stackpill">⚡ Node.js &amp; Express</div>
-      <div class="stackpill">⚡ Telegram Webhooks &amp; REST APIs</div>
-      <div class="stackpill">⚡ MongoDB &amp; Databases</div>
-      <div class="stackpill">⚡ VPS Server Deployment</div>
-      <div class="stackpill">⚡ Git &amp; Cloud Architecture</div>
-      <!-- Duplicate for seamless loop -->
-      <div class="stackpill">⚡ HTML5 &amp; CSS3</div>
-      <div class="stackpill">⚡ JavaScript (ES6+)</div>
-      <div class="stackpill">⚡ Python (python-telegram-bot / Telethon)</div>
-      <div class="stackpill">⚡ Node.js &amp; Express</div>
-      <div class="stackpill">⚡ Telegram Webhooks &amp; REST APIs</div>
+<main id="top">
+  <div class="wrap hero">
+    <span class="status"><i class="dot"></i> Open for new projects · <span id="clock">India</span></span>
+    <h1 class="word">kanha<span>x</span></h1>
+    <p class="lead">I build Telegram bots and websites that keep working for you, day and night.</p>
+    <div class="cta">
+      <a class="btn main" href="#work">See my work</a>
+      <a class="btn" href="#contact">Start a project</a>
+    </div>
+    <div class="stats">
+      <div><strong>00+</strong><span>Telegram bots built</span></div>
+      <div><strong>00</strong><span>Websites built</span></div>
+      <div><strong>00+</strong><span>Happy clients</span></div>
     </div>
   </div>
-</section>
 
-<!-- Interactive Live Telegram Bot Simulator -->
-<section id="simulator">
-  <div class="reveal">
-    <div class="kicker">interactive demo</div>
-    <h2>Test a Live Telegram Bot Right Here</h2>
-    <p class="lead">Click quick command buttons below or type a message to see how responsive a Telegram bot can be!</p>
-  </div>
-
-  <div class="bot-sim-container reveal">
-    <div>
-      <h3 style="font-family:var(--font-mono); font-size:20px; color:var(--amber); margin-bottom:12px;">Live Bot Simulation</h3>
-      <p style="color:var(--muted); margin-bottom:20px;">This simulator demonstrates custom Telegram bot logic, command handlers, and quick-reply keyboard layouts.</p>
-      
-      <div style="background:var(--bg-soft); padding:18px; border-radius:10px; border:1px solid var(--border); font-family:var(--font-mono); font-size:13px;">
-        <span style="color:var(--mint); display:block; margin-bottom:8px;">💡 Try clicking these triggers:</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="tg-btn" data-action="/start">/start</button>
-          <button class="tg-btn" data-action="Tell me services">🚀 Services</button>
-          <button class="tg-btn" data-action="Check bot speed">⚡ Speed Test</button>
-          <button class="tg-btn" data-action="Direct Contact">📞 Contact</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Phone Mockup Widget -->
-    <div class="tg-phone-mockup">
-      <div class="tg-header">
-        <div class="tg-avatar">K</div>
-        <div class="tg-info">
-          <h4>Kanhaxi Assistant Bot</h4>
-          <p>bot • online 24/7</p>
-        </div>
-      </div>
-
-      <div class="tg-chat-body" id="tg-chat-body">
-        <div class="tg-msg bot">
-          👋 Hey! I'm <b>kanhaxi's</b> automated assistant. Type a message or click a command below!
-          <div class="tg-msg-time">Just now</div>
-        </div>
-      </div>
-
-      <div class="tg-quick-reply">
-        <button class="tg-btn" data-action="/start">/start</button>
-        <button class="tg-btn" data-action="Tell me services">🚀 Services</button>
-        <button class="tg-btn" data-action="Check bot speed">⚡ Speed Test</button>
-        <button class="tg-btn" data-action="Contact Kanha">📞 Contact</button>
-      </div>
-
-      <div class="tg-input-area">
-        <input type="text" id="tg-msg-input" placeholder="Write a message..." />
-        <button class="tg-send-btn" id="tg-send-btn">➤</button>
-      </div>
+  <div class="tape" aria-label="Services: Telegram bots, websites, automation, admin panels">
+    <div class="tape-track">
+      <div class="tape-group"><span>Telegram Bots</span><span>✦</span><span>Websites</span><span>✦</span><span>Automation</span><span>✦</span><span>Admin Panels</span><span>✦</span><span>Open for new projects</span><span>✦</span></div>
+      <div class="tape-group" aria-hidden="true"><span>Telegram Bots</span><span>✦</span><span>Websites</span><span>✦</span><span>Automation</span><span>✦</span><span>Admin Panels</span><span>✦</span><span>Open for new projects</span><span>✦</span></div>
     </div>
   </div>
-</section>
 
-<!-- Selected Work Section -->
-<section id="work">
-  <div class="reveal">
-    <div class="kicker">portfolio</div>
-    <h2>Featured Projects</h2>
-    <p class="lead">A showcase of websites and Telegram bots built with clean code and real-time reliability.</p>
-  </div>
+  <section id="work"><div class="wrap">
+    <h2>Bots and sites I’ve built.</h2>
+    <p class="sub">Tap any project to try the bot or visit the site.</p>
+    <div class="work">
+      <article class="card">
+        <span class="url">yourproject1.com</span>
+        <h3>Project name one</h3>
+        <p>Write one or two lines here about what this project does and who uses it.</p>
+        <div class="tags"><span>Tag one</span><span>Tag two</span><span>Tag three</span></div>
+        <a class="go" href="#">Open project</a>
+      </article>
+      <article class="card">
+        <span class="url">yourproject2.com</span>
+        <h3>Project name two</h3>
+        <p>Short description of the second project.</p>
+        <div class="tags"><span>Tag one</span><span>Tag two</span></div>
+        <a class="go" href="#">Open project</a>
+      </article>
+      <article class="card">
+        <span class="url">yourproject3.com</span>
+        <h3>Project name three</h3>
+        <p>Short description of the third project.</p>
+        <div class="tags"><span>Tag one</span><span>Tag two</span></div>
+        <a class="go" href="#">Open project</a>
+      </article>
+      <article class="card">
+        <span class="url">yourproject4.com</span>
+        <h3>Project name four</h3>
+        <p>Short description of the fourth project.</p>
+        <div class="tags"><span>Tag one</span><span>Tag two</span></div>
+        <a class="go" href="#">Open project</a>
+      </article>
+    </div>
+  </div></section>
 
-  <div class="filter-tabs reveal">
-    <button class="filter-btn active" data-filter="all">All Projects</button>
-    <button class="filter-btn" data-filter="web">Websites</button>
-    <button class="filter-btn" data-filter="bot">Telegram Bots</button>
-    <button class="filter-btn" data-filter="full">Full-Stack Integration</button>
-  </div>
+  <section id="services"><div class="wrap">
+    <h2>What I can do for you.</h2>
+    <div class="svc">
+      <div><h3>Websites and web apps</h3><p>Fast, mobile-friendly sites and tools, built from design to launch.</p></div>
+      <div><h3>Telegram bots</h3><p>Custom bots for support, orders, alerts and groups, working for you 24/7.</p></div>
+      <div><h3>Automation and APIs</h3><p>Connect your bot, site and tools so repetitive work runs by itself.</p></div>
+      <div><h3>Admin panels and tools</h3><p>Dashboards to manage users, content and data without touching any code.</p></div>
+    </div>
+  </div></section>
 
-  <div class="work-grid reveal">
-    <div class="work-card" data-category="web">
+  <section id="about"><div class="wrap">
+    <h2>Hi, I’m Kanhax.</h2>
+    <div class="about" style="margin-top:28px">
       <div>
-        <span class="work-tag">Website</span>
-        <h4>Business High-Converting Landing Page</h4>
-        <p>Ultra-fast responsive single-page application built with custom animations and lead capturing forms.</p>
+        <p>I build Telegram bots and websites. Write your story here in two or three short paragraphs: how you started, what you have built, and why people should work with you.</p>
+        <p>Add one line about how you work: fast replies, clear updates, and results you can measure.</p>
       </div>
-      <div class="work-tech">
-        <span>HTML5/CSS3</span>
-        <span>JavaScript</span>
-        <span>Deployed</span>
+      <div class="skills" aria-label="Skills">
+        <span>Telegram Bot API</span><span>Python</span><span>JavaScript</span><span>HTML and CSS</span><span>Databases</span><span>Hosting</span><span>AI tools</span><span>UI design</span>
       </div>
     </div>
+  </div></section>
 
-    <div class="work-card" data-category="bot">
+  <section id="process"><div class="wrap">
+    <h2>How a project runs.</h2>
+    <ol class="steps">
+      <li><b>Discover</b><span>We agree on the goal, the audience and what to build first.</span></li>
+      <li><b>Build</b><span>A clean first version that already feels like a real product.</span></li>
+      <li><b>Launch</b><span>Your bot or site goes live, tested and ready for real users.</span></li>
+      <li><b>Support</b><span>I keep it running, fix issues and add new features as you grow.</span></li>
+    </ol>
+  </div></section>
+
+  <section id="contact"><div class="wrap">
+    <h2>Have an idea? Let’s talk.</h2>
+    <div class="contact" style="margin-top:28px">
       <div>
-        <span class="work-tag" style="color:var(--mint); border-color:rgba(34,211,199,0.3); background:rgba(34,211,199,0.1);">Telegram Bot</span>
-        <h4>Automated Customer Support &amp; FAQ Bot</h4>
-        <p>Telegram bot providing instant auto-replies, keyword matching, user lead collection, and admin broadcast messaging.</p>
-      </div>
-      <div class="work-tech">
-        <span>Python</span>
-        <span>Telegram API</span>
-        <span>24/7 VPS Uptime</span>
-      </div>
-    </div>
-
-    <div class="work-card" data-category="full">
-      <div>
-        <span class="work-tag" style="color:var(--rose); border-color:rgba(244,63,94,0.3); background:rgba(244,63,94,0.1);">Full-Stack</span>
-        <h4>Website Form to Telegram Bot Notifier</h4>
-        <p>Web contact forms connected via Webhooks to deliver instant client alerts straight to a private Telegram chat.</p>
-      </div>
-      <div class="work-tech">
-        <span>Node.js</span>
-        <span>Webhooks</span>
-        <span>Telegram Bot</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Interactive Project Scope & Time Builder -->
-<section id="estimator">
-  <div class="reveal">
-    <div class="kicker">project builder</div>
-    <h2>Project Scope &amp; Timeline Estimator</h2>
-    <p class="lead">Select your project requirements below to see an estimated delivery timeframe and generate a custom proposal.</p>
-  </div>
-
-  <div class="estimator-box reveal">
-    <div class="estimator-grid">
-      <div>
-        <div class="option-group">
-          <label>1. Select Project Type</label>
-          <div class="select-cards" id="type-select">
-            <div class="opt-card selected" data-type="web">🌐 Website</div>
-            <div class="opt-card" data-type="bot">🤖 Telegram Bot</div>
-            <div class="opt-card" data-type="full">⚡ Web + Bot Integration</div>
-          </div>
+        <a class="mail" href="mailto:your@email.com" id="mailLink">your@email.com</a>
+        <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn main" href="https://t.me/your_username" target="_blank" rel="noopener">✈️ Message on Telegram</a>
         </div>
-
-        <div class="option-group">
-          <label>2. Add Extra Features</label>
-          <div class="select-cards" id="feature-select">
-            <div class="opt-card selected" data-feat="responsive">📱 Responsive Mobile</div>
-            <div class="opt-card" data-feat="database">🗄️ Database Setup</div>
-            <div class="opt-card" data-feat="hosting">☁️ 24/7 Hosting Setup</div>
-            <div class="opt-card" data-feat="express">🚀 Express Delivery</div>
-          </div>
-        </div>
+        <p class="note" style="margin-top:14px">Replies usually within 24 hours.<br>Based in India, working with clients anywhere.</p>
       </div>
-
-      <div class="calc-summary">
-        <div>
-          <span style="font-family:var(--font-mono); font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px;">Estimated Scope &amp; Delivery</span>
-          <div style="font-family:var(--font-mono); font-size:22px; font-weight:700; color:var(--amber); margin:12px 0 6px 0;" id="calc-scope-val">Full Custom Setup</div>
-          <div style="font-family:var(--font-mono); font-size:16px; color:var(--mint);" id="calc-time-val">3 Days Delivery</div>
-        </div>
-        
-        <div style="margin-top:20px;">
-          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Includes 100% full deployment on live server and post-launch support.</p>
-          <a class="btn btn-primary" id="tg-order-link" href="https://t.me/kanhaxi" target="_blank" style="width:100%; justify-content:center;">Discuss &amp; Get Custom Quote →</a>
-        </div>
-      </div>
+      <form id="f">
+        <label>Project type
+          <select id="type"><option>Telegram bot</option><option>Website or web app</option><option>Automation</option><option>Something else</option></select>
+        </label>
+        <label>Your name<input id="name" required autocomplete="name"></label>
+        <label>Your email<input id="email" type="email" required autocomplete="email"></label>
+        <label>Message<textarea id="msg" required></textarea></label>
+        <button class="btn main" type="submit">Send message</button>
+        <p class="note">This opens your email app with the message filled in. Press Send there.</p>
+      </form>
     </div>
-  </div>
-</section>
+  </div></section>
+</main>
 
-<!-- Contact Section -->
-<section id="contact">
-  <div class="reveal">
-    <div class="kicker">get in touch</div>
-    <h2>Let's Build Your Project</h2>
-    <p class="lead">Ready to bring your website or Telegram bot to life? Drop a message on Telegram!</p>
-  </div>
+<footer><div class="wrap"><span>© 2026 Kanhax. All rights reserved.</span><span>Made in India</span></div></footer>
 
-  <div class="contact-grid reveal">
-    <div class="contact-card">
-      <h3 style="font-family:var(--font-mono); font-size:22px; color:var(--amber);">Kanha (kanhaxi)</h3>
-      <p style="color:var(--muted);">I respond quickly on Telegram and can get your project started right away.</p>
-      
-      <div style="margin-top:10px;">
-        <span style="font-family:var(--font-mono); font-size:12px; color:var(--mint); display:block; margin-bottom:4px;">⚡ Direct Contact:</span>
-        <a class="contact-link" href="https://t.me/kanhaxi" target="_blank">
-          <span>Message on Telegram</span>
-          <b style="color:var(--amber);">@kanhaxi ↗</b>
-        </a>
-      </div>
-    </div>
+<a class="tg-fab" id="tgFab" href="https://t.me/your_username" target="_blank" rel="noopener" aria-label="Chat with me on Telegram">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+  <i class="live"></i><span class="tip">Chat on Telegram</span>
+</a>
 
-    <div class="contact-card" style="justify-content:center;">
-      <div style="font-family:var(--font-mono); font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:12px;">
-        <div><b>📍 Location:</b> Remote / Global</div>
-        <div><b>⏰ Response Time:</b> Within a few hours</div>
-        <div><b>🟢 Availability:</b> Open for freelance &amp; custom contracts</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer>
-  <div>
-    kanha<span style="color:var(--mint);">xiii</span> — Web Dev &amp; Telegram Bots
-  </div>
-  <div>
-    Built with HTML, CSS, JS &amp; Cyber Ambient Energy
-  </div>
-</footer>
-
-<!-- Toast Notifications -->
-<div id="toast">Notifications Ready</div>
-
-<script src="app.js"></script>
+<script>
+/* ===== EDIT YOUR PROJECTS HERE =====
+   name, url (Launch button link), desc, tags, image.
+   image: a file path like 'images/p1.jpg' or a full https link. Leave '' for placeholder.
+   url: leave '' to hide the Launch button. */
+var PROJECTS=[
+  {name:'Telegram Bot One',type:'Telegram Bot',url:'https://t.me/your_bot_one',desc:'Write one or two lines about what this bot does and who uses it.',tags:['Python','Payments','Admin panel'],image:''},
+  {name:'Telegram Bot Two',type:'Telegram Bot',url:'https://t.me/your_bot_two',desc:'Short description of your second bot.',tags:['Python','Automation'],image:''},
+  {name:'Website One',type:'Website',url:'https://yourwebsite1.com',desc:'Short description of your first website.',tags:['HTML','JavaScript'],image:''},
+  {name:'Website Two',type:'Website',url:'https://yourwebsite2.com',desc:'Short description of your second website.',tags:['HTML','Design'],image:''}
+];
+(function(){
+  var cards=document.querySelectorAll('#work .card');
+  PROJECTS.forEach(function(p,i){
+    var c=cards[i];if(!c)return;
+    var shot=document.createElement('div');shot.className='shot';
+    if(p.image){
+      var im=document.createElement('img');im.src=p.image;im.alt=p.name+' screenshot';im.loading='lazy';
+      im.onerror=function(){im.remove();shot.textContent='Image not found'};
+      shot.appendChild(im);
+    }else{shot.textContent='Project image'}
+    c.insertBefore(shot,c.firstChild);
+    c.querySelector('.url').textContent=(p.url||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
+    c.querySelector('h3').textContent=p.name;
+    var k=document.createElement('span');k.className='kind';k.textContent=p.type||'Project';
+    c.insertBefore(k,c.querySelector('h3'));
+    c.querySelector('p').textContent=p.desc;
+    var t=c.querySelector('.tags');t.innerHTML='';
+    p.tags.forEach(function(x){var s=document.createElement('span');s.textContent=x;t.appendChild(s)});
+    var a=c.querySelector('a.go');
+    if(p.url){a.textContent=p.type==='Telegram Bot'?'Launch bot':'Launch site';a.href=p.url;a.target='_blank';a.rel='noopener';a.className='go btn main'}
+    else{a.style.display='none'}
+    if(p.url){
+      c.classList.add('has-link');
+      c.addEventListener('click',function(e){
+        fx(c,p,e);
+        if(!a.contains(e.target))a.click();
+      });
+    }else{
+      c.addEventListener('click',function(e){fx(c,p,e,true)});
+    }
+  });
+  function fx(c,p,e,quiet){
+    c.classList.remove('press');void c.offsetWidth;c.classList.add('press');
+    if(quiet)return;
+    var o=document.getElementById('lo');
+    if(!o){o=document.createElement('div');o.id='lo';o.className='lo';o.setAttribute('aria-hidden','true');o.innerHTML='<div class="lo-t"></div>';document.body.appendChild(o)}
+    var x=e.clientX,y=e.clientY;
+    if(!x&&!y){var r=c.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}
+    o.style.setProperty('--x',x+'px');o.style.setProperty('--y',y+'px');
+    o.firstChild.textContent='Launching '+p.name+'…';
+    o.classList.add('on');
+    clearTimeout(o._t);o._t=setTimeout(function(){o.classList.remove('on')},1250);
+  }
+})();
+(function(){
+  var root=document.documentElement,btn=document.getElementById('theme');
+  try{var t=localStorage.getItem('kx-theme');if(t)root.setAttribute('data-theme',t)}catch(e){}
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var next=dark?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('kx-theme',next)}catch(e){}
+  });
+  function tick(){
+    try{document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST'}catch(e){}
+  }
+  tick();setInterval(tick,30000);
+  document.getElementById('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    var to=document.getElementById('mailLink').textContent.trim();
+    var sub='['+document.getElementById('type').value+'] from '+document.getElementById('name').value;
+    var body=document.getElementById('msg').value+'\n\n— '+document.getElementById('name').value+' ('+document.getElementById('email').value+')';
+    location.href='mailto:'+to+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
 </body>
 </html>
